@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more information about ignoring files.
-
 # dependencies
 node_modules
 /.pnp
@@ -32,6 +30,7 @@ yarn-error.log*
 
 # env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -40,24 +39,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# CodeBench — local runtime artifacts (never commit)
 # local benchmark toolchain cache (Google Benchmark build, compiled binaries, temp job dirs)
 /.cache/
-# SQLite database (contains run data from this machine; export reports instead)
+# SQLite database (local run data; export reports instead)
 /db/
-# dev server log
+# dev server logs
 dev.log
 server.log
-# agent workspace artifacts
-/tool-results/
-/upload/
-/worklog.md
 # OS junk
 *.swp
-
-# sandbox/infra files not part of the product
-/.zscripts/
-/Caddyfile
-/mini-services/
 __pycache__/
 *.pyc

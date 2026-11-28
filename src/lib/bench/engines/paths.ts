@@ -7,6 +7,7 @@
 
 import { execFile } from "child_process";
 import { existsSync } from "fs";
+import { homedir } from "os";
 import path from "path";
 import { promisify } from "util";
 
@@ -25,7 +26,7 @@ export const GB_VERSION = "1.9.4";
 export const JAVA_SRC = path.join(PROJECT_ROOT, "engines", "java", "src");
 export const JAVA_LIB = path.join(PROJECT_ROOT, "engines", "java", "lib");
 export const JAVA_CLASSES = path.join(BIN_DIR, "java-classes");
-export const JDK_HOME = process.env.CODEBENCH_JDK_HOME || "/home/z/.jdk";
+export const JDK_HOME = process.env.CODEBENCH_JDK_HOME || path.join(homedir(), ".jdk");
 export const JAVAC = path.join(JDK_HOME, "bin", "javac");
 export const JAVA_BIN = path.join(JDK_HOME, "bin", "java");
 export const JMH_VERSION = "1.37";
