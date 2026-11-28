@@ -4,7 +4,7 @@
 # Installs/compiles everything the engine layer probes for:
 #   * Python: pyperf (harness)
 #   * C++:    Google Benchmark (source build, static lib)
-#   * Java:   JDK installation path hint (JMH jars are committed in engines/java/lib)
+#   * Java:    JDK installation path hint (JMH jars are committed in engines/java/lib)
 #
 # Everything lives under .cache/ (gitignored). Safe to re-run; existing
 # artifacts are kept unless REBUILD=1 is set.
@@ -20,7 +20,7 @@ log() { printf '\033[1;32m[setup-toolchain]\033[0m %s\n' "$*"; }
 # ---------------------------------------------------------------- Python
 PY="${CODEBENCH_PYTHON:-python3}"
 if "$PY" -c "import pyperf" >/dev/null 2>&1; then
-  log "Python: pyperf already installed ($("$PY" -c 'import pyperf; print(pyperf.__version__)'))"
+  log "Python: pyperf already installed ($ "$PY" -c 'import pyperf; print(pyperf.__version__)'))"
 else
   log "Python: installing pyperf…"
   if "$PY" -m pip install pyperf >/dev/null 2>&1; then
@@ -56,7 +56,7 @@ else
 fi
 
 # ---------------------------------------------------------------- Java
-JDK_HOME="${CODEBENCH_JDK_HOME:-/home/z/.jdk}"
+JDK_HOME="${CODEBENCH_JDK_HOME:-$HOME/.jdk}"
 if [[ -x "$JDK_HOME/bin/javac" ]]; then
   log "Java: JDK found at $JDK_HOME"
 else

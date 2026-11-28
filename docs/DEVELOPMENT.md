@@ -31,8 +31,8 @@ pip3 install --quiet cmake pyperf
 # [2/4] Temurin JDK 21 (Adoptium API, linux/x64)
 curl -sL --max-time 300 -o jdk21.tar.gz \
   "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse"
-mkdir -p /home/z/.jdk
-tar -xzf jdk21.tar.gz -C /home/z/.jdk --strip-components=1
+mkdir -p "$HOME/.jdk"
+tar -xzf jdk21.tar.gz -C "$HOME/.jdk" --strip-components=1
 
 # [3/4] JMH 1.37 jars from Maven Central into engines/java/lib/
 # (these jars are committed to the repository, so this step is only
@@ -56,7 +56,7 @@ cmake --build build -j2
 
 Expected locations (see `src/lib/bench/engines/paths.ts`):
 
-- JDK: `$CODEBENCH_JDK_HOME` (fallback `/home/z/.jdk`); the wrappers call
+- JDK: `$CODEBENCH_JDK_HOME` (fallback `$HOME/.jdk`); the wrappers call
   `$CODEBENCH_JDK_HOME/bin/javac` and `…/bin/java`.
 - Google Benchmark: `.cache/benchdeps/benchmark/` (headers at `include/`,
   library at `build/src/libbenchmark.a`). This directory is a local build
@@ -155,7 +155,7 @@ scripts/                   verify-crosslang.ts, seed-demo-data.sh
 
 ## Adding a new algorithm variant
 
-The checklist — a variant exists only when all of these are done, because
+The checklist. A variant exists only when all of these are done, because
 the platform's core promise is bit-identical inputs and outputs across
 languages:
 
@@ -175,7 +175,7 @@ languages:
    `make_op` (`codebench_bench.py`).
 5. **Registry entry** (`src/lib/bench/registry.ts`): id, name, category
    (hand-written vs standard-library), complexity, `measuredOp` wording,
-   optional `maxSize` — this is what the API and UI serve.
+   optional `maxSize`. This is what the API and UI serve.
 6. **Gate list** (`scripts/verify-crosslang.ts`): add the variant key to
    `VARIANTS` so it is covered by the correctness gate.
 7. **Run the gate**: `bun scripts/verify-crosslang.ts` must pass for the new
@@ -202,8 +202,8 @@ decided once and mirrored everywhere.
   after the run.
 - **Raw data is kept.** Observations and harness output are stored so any
   statistic can be recomputed or audited later.
-- **Statistics are deterministic pure functions** (`stats.ts`) — no AI
-  involvement, no harness-dependent aggregation.
+- **Statistics are deterministic pure functions** (`stats.ts`), with no AI
+  involvement and no harness-dependent aggregation.
 - **Smoke runs are end-to-end**: an experiment through the public API that
   completes with all verifications passing is the acceptance test for
   toolchain or engine changes (`seed-demo-data.sh` exercises exactly this
