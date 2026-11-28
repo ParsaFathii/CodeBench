@@ -20,7 +20,7 @@ log() { printf '\033[1;32m[setup-toolchain]\033[0m %s\n' "$*"; }
 # ---------------------------------------------------------------- Python
 PY="${CODEBENCH_PYTHON:-python3}"
 if "$PY" -c "import pyperf" >/dev/null 2>&1; then
-  log "Python: pyperf already installed ($ "$PY" -c 'import pyperf; print(pyperf.__version__)'))"
+  log "Python: pyperf already installed ($("$PY" -c 'import pyperf; print(pyperf.__version__)'))"
 else
   log "Python: installing pyperf…"
   if "$PY" -m pip install pyperf >/dev/null 2>&1; then
